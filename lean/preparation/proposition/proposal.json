@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every local dimension $n\\ge 1$ and every hierarchy level $t\\ge 2$, does the Bose-symmetric Doherty–Parrilo–Spedalieri cone coincide with the ordinary cone restricted to Bose-symmetric bipartite operators?",
+      "id": "dimension-and-level",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n t : ℕ), 1 ≤ n → 2 ≤ t →\n    let Register := Fin (t + 1)\n    let Pair := Fin n × Fin n\n    let Word := Register → Fin n\n    let root : Register := ⟨0, Nat.zero_lt_succ t⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Pi_k$ be the orthogonal projector onto the subspace of $(\\mathbb C^n)^{\\otimes k}$ fixed by every register permutation. A Bose-symmetric two-register operator is a Hermitian matrix $\\rho$ with $\\Pi_2\\rho\\Pi_2=\\rho$. The space of these operators is denoted by $\\mathrm{BS}(\\mathbb C^n\\otimes\\mathbb C^n)$. Operators and partial traces are unnormalized.",
+      "id": "bose-domain",
+      "lean_fragment": "    let pairProjector : Matrix Pair Pair ℂ :=\n      1 - (2 : ℂ)⁻¹ • (1 - Equiv.Perm.permMatrix ℂ (Equiv.prodComm (Fin n) (Fin n)))\n    let permutationMatrix (σ : Equiv.Perm Register) : Matrix Word Word ℂ :=\n      Equiv.Perm.permMatrix ℂ (Equiv.arrowCongr σ.symm (Equiv.refl (Fin n)))\n    let leafProjector : Matrix Word Word ℂ := by\n      classical\n      exact Finset.expect Finset.univ\n        (fun g : MulAction.stabilizer (Equiv.Perm Register) ({root} : Finset Register) =>\n          permutationMatrix g.val)\n    let fullProjector : Matrix Word Word ℂ :=\n      Finset.expect Finset.univ permutationMatrix\n    let marginal (a b : Register) (E : Matrix Word Word ℂ) : Matrix Pair Pair ℂ :=\n      let fill (u : Pair) (rest : {k : Register // k ≠ a ∧ k ≠ b} → Fin n)\n          (k : Register) : Fin n :=\n        if ha : k = a then u.1 else\n        if hb : k = b then u.2 else rest ⟨k, ha, hb⟩\n      fun u v => ∑ rest : ({k : Register // k ≠ a ∧ k ≠ b} → Fin n),\n        E (fill u rest) (fill v rest)\n    let fullyPPT (E : Matrix Word Word ℂ) : Prop :=\n      ∀ S : Finset Register, S.Nonempty → S ≠ Finset.univ →\n        (show Matrix Word Word ℂ from\n          fun x y => E (S.piecewise y x) (S.piecewise x y)).PosSemidef\n    ∀ ρ : Matrix Pair Pair ℂ, ρ.IsHermitian → pairProjector * ρ * pairProjector = ρ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A certificate acts on one register $A$ and $t$ registers $B_1,\\ldots,B_t$ and has marginal $\\operatorname{Tr}_{B_2,\\ldots,B_t}E=\\rho$.",
+      "id": "pair-partial-trace",
+      "lean_fragment": "    let marginal (a b : Register) (E : Matrix Word Word ℂ) : Matrix Pair Pair ℂ :=\n      let fill (u : Pair) (rest : {k : Register // k ≠ a ∧ k ≠ b} → Fin n)\n          (k : Register) : Fin n :=\n        if ha : k = a then u.1 else\n        if hb : k = b then u.2 else rest ⟨k, ha, hb⟩\n      fun u v => ∑ rest : ({k : Register // k ≠ a ∧ k ≠ b} → Fin n),\n        E (fill u rest) (fill v rest)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Membership in $\\mathrm{DPS}_n^{(t)}$ requires such an $E$ with $(I\\otimes\\Pi_t)E(I\\otimes\\Pi_t)=E$ and $E^{T_{B_1,\\ldots,B_s}}\\succeq 0$ for every $s=0,\\ldots,t$.",
+      "id": "leaf-support-and-marginals",
+      "lean_fragment": "      ((∃ E : Matrix Word Word ℂ,\n        E.PosSemidef ∧ leafProjector * E * leafProjector = E ∧\n          (∀ i : Register, root ≠ i → marginal root i E = ρ) ∧ fullyPPT E) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Membership in $\\widetilde{\\mathrm{DPS}}_n^{(t)}$ requires such an $E$ with $\\Pi_{t+1}E\\Pi_{t+1}=E$ and $E^{T_{B_1,\\ldots,B_s}}\\succeq 0$ for every $s=0,\\ldots,\\lfloor(t+1)/2\\rfloor$.",
+      "id": "full-support-and-marginals",
+      "lean_fragment": "      (∃ E : Matrix Word Word ℂ,\n        E.PosSemidef ∧ fullProjector * E * fullProjector = E ∧\n          (∀ a b : Register, a ≠ b → marginal a b E = ρ) ∧ fullyPPT E))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $T$ with an indexed set of registers denotes partial transpose in the standard tensor-product basis, and $s=0$ requires $E\\succeq 0$.",
+      "id": "partial-transpose-and-positivity",
+      "lean_fragment": "    let fullyPPT (E : Matrix Word Word ℂ) : Prop :=\n      ∀ S : Finset Register, S.Nonempty → S ≠ Finset.univ →\n        (show Matrix Word Word ℂ from\n          fun x y => E (S.piecewise y x) (S.piecewise x y)).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\widetilde{\\mathrm{DPS}}_n^{(t)}=\\mathrm{DPS}_n^{(t)}\\cap\\mathrm{BS}(\\mathbb C^n\\otimes\\mathbb C^n).\n$$",
+      "id": "equality-of-cones",
+      "lean_fragment": "    ∀ ρ : Matrix Pair Pair ℂ, ρ.IsHermitian → pairProjector * ρ * pairProjector = ρ →\n      ((∃ E : Matrix Word Word ℂ,\n        E.PosSemidef ∧ leafProjector * E * leafProjector = E ∧\n          (∀ i : Register, root ≠ i → marginal root i E = ρ) ∧ fullyPPT E) ↔\n      (∃ E : Matrix Word Word ℂ,\n        E.PosSemidef ∧ fullProjector * E * fullProjector = E ∧\n          (∀ a b : Register, a ≠ b → marginal a b E = ρ) ∧ fullyPPT E))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-286d6e722541f6d2c8cfb95c4a0de7660f028904",
+  "reading": {
+    "en": {
+      "contribution": "The target states a two-way existence claim for each Hermitian Bose-supported marginal. The certificate uses an ordinary partial trace and positivity under partial transposition. The fixed Trureturing theorem identifies the eligible extension matrices individually, which gives the two existence implications.",
+      "credit": "Jonas Britz and Monique Laurent ask the question on the full Bose-symmetric space. Aabhas Gulati, Ion Nechita and Sang-Jun Park posed the corresponding question on mixtures of Dicke states. The support propagation mechanism is due to Kiara Hansenne, Zhen-Peng Xu, Tristan Kraft and Otfried Gühne. The application note is by Haobo Ma and Wenlin Zhang. Trureturing supplies the fixed formal proof.",
+      "motivation": "The question asks whether imposing Bose support on the entire extension changes the set of feasible marginals once the two-register marginal already has Bose support. Equality would identify the two semidefinite relaxation cones on that space at every higher level.",
+      "statement": "For every local dimension $n\\ge 1$ and every hierarchy level $t\\ge 2$, does the Bose-symmetric Doherty–Parrilo–Spedalieri cone coincide with the ordinary cone restricted to Bose-symmetric bipartite operators?\n$$\n\\widetilde{\\mathrm{DPS}}_n^{(t)}=\\mathrm{DPS}_n^{(t)}\\cap\\mathrm{BS}(\\mathbb C^n\\otimes\\mathbb C^n).\n$$\nBritz and Laurent ask whether equality holds beyond level one. In their discussion after equation 32, they propose strict inclusion for dimensions $n\\ge 5$ at levels $t\\ge 2$.",
+      "title": "Britz and Laurent’s extension cone equality question for Bose-symmetric marginals"
+    },
+    "zh": {
+      "contribution": "形式化目标对每个具有玻色支撑的厄米二体边缘断言两类扩张的存在性等价。扩张使用通常的不归一化偏迹及标准张量积基下的部分转置半正定条件。Trureturing 的固定定理逐个核对扩张矩阵，由此得到存在性的两个方向。",
+      "credit": "Jonas Britz 与 Monique Laurent 提出了完整玻色对称空间上的问题。Aabhas Gulati、Ion Nechita 与 Sang-Jun Park 提出了 Dicke 态混合物上的对应问题。Kiara Hansenne、Zhen-Peng Xu、Tristan Kraft 与 Otfried Gühne 给出了从二体边缘传播玻色支撑的机制。应用笔记署名 Haobo Ma 与 Wenlin Zhang。固定形式化证明来自 Trureturing。",
+      "motivation": "当二体边缘已具有玻色支撑时，原题询问要求整个扩张都具有玻色支撑是否会改变可行边缘。若两锥相等，则在每个高于第一层的层级上，两种半定松弛在完整的玻色对称二体算子空间中给出相同的可行集合。",
+      "statement": "对每个局部维数 $n\\ge 1$ 和层级 $t\\ge 2$，玻色对称的 Doherty–Parrilo–Spedalieri 锥，是否等于普通锥限制到玻色对称二体算子所得的锥？\n$$\n\\widetilde{\\mathrm{DPS}}_n^{(t)}=\\mathrm{DPS}_n^{(t)}\\cap\\mathrm{BS}(\\mathbb C^n\\otimes\\mathbb C^n).\n$$\nBritz 与 Laurent 询问第一层以上是否仍然相等，并在公式 32 之后提出局部维数 $n\\ge 5$、层级 $t\\ge 2$ 时应为严格包含。",
+      "title": "Britz 与 Laurent 关于玻色对称边缘的扩张锥相等问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-033315-4C8F-BritzLaurentBoseSymmetricExtensionConeEquality",
+  "review_scope": {
+    "boundary_cases": "Local dimension one, hierarchy level two, zero operators and singular certificates are allowed. The paper establishes equality at level one, and the target addresses higher levels. The empty cut is positivity of the original certificate, and the full cut follows by ordinary transpose.",
+    "correspondence": {
+      "conclusion": "At each admissible dimension and level, each Bose-supported marginal admits a leaf-symmetric DPS certificate if and only if it admits a fully Bose-symmetric DPS certificate.",
+      "correspondence": "Support under the relevant register permutations identifies all required ordered marginals from the designated marginal. Permutation covariance and transposition on the whole tensor space convert the source tests on selected leaves into all proper cuts, with positivity of the certificate as a separate conjunct.",
+      "definitions": "Sections 2.1 and 2.2 define Bose support by an orthogonal symmetric-projector sandwich, the ordinary partial trace and standard-basis partial transpose, and the two cones by existence of certificates with leaf or total Bose support.",
+      "hypotheses": "The dimension and hierarchy level are natural numbers. The dimension is at least one and the level at least two. The marginal is a complex Hermitian operator supported on the symmetric two-register subspace.",
+      "reviewer": "site-review-8T6ZkqVPb274pS16h_VC6O-TfXKnGG9PL_mof-Qrr8A",
+      "scope": "The question covers the entire Bose-symmetric operator space. The restricted Dicke question and the exact dual sum question have distinct quantifiers and their own source locations.",
+      "source_statement": "Section 6 on page 44 asks about equality in the rightmost inclusion of equation 32 for hierarchy levels at least two. The paragraph following equation 32 on page 12 states the expected strictness in dimensions at least five."
+    },
+    "dependencies": "The target uses Mathlib finite sums, permutations, matrix multiplication, Hermiticity and positive semidefiniteness. The separate proof submission cites the fixed Trureturing theorem on individual fully PPT extension matrices.",
+    "domains": "The computational basis is the type of functions from the finite register set to the finite local alphabet. The kept pair has the ordered tensor basis of two copies of the same local alphabet. Extensions and marginals have arbitrary trace.",
+    "nonvacuity": "Zero gives a certificate in both cones, and a tensor power of a one-coordinate rank-one projector yields a nonzero example at every allowed dimension and level. Feasibility is tested in both directions for each supplied marginal.",
+    "preparer": "site-publication-286d6e722541f6d2c8cfb95c4a0de7660f028904",
+    "reviewer": "site-review-8T6ZkqVPb274pS16h_VC6O-TfXKnGG9PL_mof-Qrr8A",
+    "source_sha256": "da44cb8ffa8873853050feddc40a479612eae2d7cff29208ee446426728faeea",
+    "target_digest": "b658dbb488c803759bd75f7a004169d63e6319266c4362b650317fb787a4102a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Britz",
+      "Monique Laurent"
+    ],
+    "locator": "Section 6, page 44, the paragraph asking whether the rightmost inclusion of equation 32 is an equality beyond the first level.",
+    "path": "README.md",
+    "prior_credit": "Britz and Laurent ask the question for arbitrary Bose-symmetric bipartite operators. Gulati, Nechita and Park posed the restriction to mixtures of Dicke states in Question 8.20. Hansenne, Xu, Kraft and Gühne established the propagation of Bose support from pair marginals. The application note credits Haobo Ma and Wenlin Zhang. The frozen TrureTuring development proves the pointwise equivalence of the two extension predicates.",
+    "revision": "286d6e722541f6d2c8cfb95c4a0de7660f028904",
+    "sha256": "da44cb8ffa8873853050feddc40a479612eae2d7cff29208ee446426728faeea"
+  },
+  "source_digest": "da44cb8ffa8873853050feddc40a479612eae2d7cff29208ee446426728faeea",
+  "sources": {
+    "README.md": {
+      "sha256": "da44cb8ffa8873853050feddc40a479612eae2d7cff29208ee446426728faeea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Pointwise\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n t : ℕ), 1 ≤ n → 2 ≤ t →\n    let Register := Fin (t + 1)\n    let Pair := Fin n × Fin n\n    let Word := Register → Fin n\n    let root : Register := ⟨0, Nat.zero_lt_succ t⟩\n    let pairProjector : Matrix Pair Pair ℂ :=\n      1 - (2 : ℂ)⁻¹ • (1 - Equiv.Perm.permMatrix ℂ (Equiv.prodComm (Fin n) (Fin n)))\n    let permutationMatrix (σ : Equiv.Perm Register) : Matrix Word Word ℂ :=\n      Equiv.Perm.permMatrix ℂ (Equiv.arrowCongr σ.symm (Equiv.refl (Fin n)))\n    let leafProjector : Matrix Word Word ℂ := by\n      classical\n      exact Finset.expect Finset.univ\n        (fun g : MulAction.stabilizer (Equiv.Perm Register) ({root} : Finset Register) =>\n          permutationMatrix g.val)\n    let fullProjector : Matrix Word Word ℂ :=\n      Finset.expect Finset.univ permutationMatrix\n    let marginal (a b : Register) (E : Matrix Word Word ℂ) : Matrix Pair Pair ℂ :=\n      let fill (u : Pair) (rest : {k : Register // k ≠ a ∧ k ≠ b} → Fin n)\n          (k : Register) : Fin n :=\n        if ha : k = a then u.1 else\n        if hb : k = b then u.2 else rest ⟨k, ha, hb⟩\n      fun u v => ∑ rest : ({k : Register // k ≠ a ∧ k ≠ b} → Fin n),\n        E (fill u rest) (fill v rest)\n    let fullyPPT (E : Matrix Word Word ℂ) : Prop :=\n      ∀ S : Finset Register, S.Nonempty → S ≠ Finset.univ →\n        (show Matrix Word Word ℂ from\n          fun x y => E (S.piecewise y x) (S.piecewise x y)).PosSemidef\n    ∀ ρ : Matrix Pair Pair ℂ, ρ.IsHermitian → pairProjector * ρ * pairProjector = ρ →\n      ((∃ E : Matrix Word Word ℂ,\n        E.PosSemidef ∧ leafProjector * E * leafProjector = E ∧\n          (∀ i : Register, root ≠ i → marginal root i E = ρ) ∧ fullyPPT E) ↔\n      (∃ E : Matrix Word Word ℂ,\n        E.PosSemidef ∧ fullProjector * E * fullProjector = E ∧\n          (∀ a b : Register, a ≠ b → marginal a b E = ρ) ∧ fullyPPT E))\n",
+    "state": "preparing",
+    "target_digest": "b658dbb488c803759bd75f7a004169d63e6319266c4362b650317fb787a4102a"
+  },
+  "target_id": "proposition"
+}
