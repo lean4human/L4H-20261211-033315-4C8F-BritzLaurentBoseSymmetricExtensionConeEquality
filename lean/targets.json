@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-033315-4C8F-BritzLaurentBoseSymmetricExtensionConeEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every local dimension $n\\ge 1$ and every hierarchy level $t\\ge 2$, does the Bose-symmetric Doherty–Parrilo–Spedalieri cone coincide with the ordinary cone restricted to Bose-symmetric bipartite operators?\n$$\n\\widetilde{\\mathrm{DPS}}_n^{(t)}=\\mathrm{DPS}_n^{(t)}\\cap\\mathrm{BS}(\\mathbb C^n\\otimes\\mathbb C^n).\n$$\nBritz and Laurent ask whether equality holds beyond level one. In their discussion after equation 32, they propose strict inclusion for dimensions $n\\ge 5$ at levels $t\\ge 2$.",
+          "title": "Britz and Laurent’s extension cone equality question for Bose-symmetric marginals",
+          "value": "The question asks whether the two extension criteria agree at every hierarchy level on the full space of Bose-symmetric two-register operators. An affirmative answer identifies the feasible marginals of the ordinary and Bose-symmetric semidefinite relaxations on this space."
+        },
+        "zh": {
+          "statement": "对每个局部维数 $n\\ge 1$ 和层级 $t\\ge 2$，玻色对称的 Doherty–Parrilo–Spedalieri 锥，是否等于普通锥限制到玻色对称二体算子所得的锥？\n$$\n\\widetilde{\\mathrm{DPS}}_n^{(t)}=\\mathrm{DPS}_n^{(t)}\\cap\\mathrm{BS}(\\mathbb C^n\\otimes\\mathbb C^n).\n$$\nBritz 与 Laurent 询问第一层以上是否仍然相等，并在公式 32 之后提出局部维数 $n\\ge 5$、层级 $t\\ge 2$ 时应为严格包含。",
+          "title": "Britz 与 Laurent 关于玻色对称边缘的扩张锥相等问题",
+          "value": "该问题询问两种扩张判据在整个玻色对称二体算子空间上是否逐层一致。相等性意味着两种半定松弛在这个空间上具有相同的可行边缘。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Britz",
+          "Monique Laurent"
+        ],
+        "locator": "Section 6, page 44, the paragraph asking whether the rightmost inclusion of equation 32 is an equality beyond the first level.",
+        "path": "README.md",
+        "prior_credit": "Britz and Laurent ask the question for arbitrary Bose-symmetric bipartite operators. Gulati, Nechita and Park posed the restriction to mixtures of Dicke states in Question 8.20. Hansenne, Xu, Kraft and Gühne established the propagation of Bose support from pair marginals. The application note credits Haobo Ma and Wenlin Zhang. The frozen TrureTuring development proves the pointwise equivalence of the two extension predicates.",
+        "revision": "286d6e722541f6d2c8cfb95c4a0de7660f028904",
+        "sha256": "da44cb8ffa8873853050feddc40a479612eae2d7cff29208ee446426728faeea"
+      },
+      "state": "preparing",
+      "target_digest": "b658dbb488c803759bd75f7a004169d63e6319266c4362b650317fb787a4102a"
+    }
+  }
 }
