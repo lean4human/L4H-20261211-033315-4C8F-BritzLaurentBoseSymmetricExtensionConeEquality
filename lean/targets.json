@@ -24,6 +24,30 @@
           "value": "该问题询问两种扩张判据在整个玻色对称二体算子空间上是否逐层一致。相等性意味着两种半定松弛在这个空间上具有相同的可行边缘。"
         }
       },
+      "review": {
+        "boundary_cases": "Local dimension one, hierarchy level two, zero operators and singular certificates are allowed. The paper establishes equality at level one, and the target addresses higher levels. The empty cut is positivity of the original certificate, and the full cut follows by ordinary transpose.",
+        "correspondence": {
+          "conclusion": "At each admissible dimension and level, each Bose-supported marginal admits a leaf-symmetric DPS certificate if and only if it admits a fully Bose-symmetric DPS certificate.",
+          "correspondence": "Support under the relevant register permutations identifies all required ordered marginals from the designated marginal. Permutation covariance and transposition on the whole tensor space convert the source tests on selected leaves into all proper cuts, with positivity of the certificate as a separate conjunct.",
+          "definitions": "Sections 2.1 and 2.2 define Bose support by an orthogonal symmetric-projector sandwich, the ordinary partial trace and standard-basis partial transpose, and the two cones by existence of certificates with leaf or total Bose support.",
+          "hypotheses": "The dimension and hierarchy level are natural numbers. The dimension is at least one and the level at least two. The marginal is a complex Hermitian operator supported on the symmetric two-register subspace.",
+          "reviewer": "site-review-8T6ZkqVPb274pS16h_VC6O-TfXKnGG9PL_mof-Qrr8A",
+          "scope": "The question covers the entire Bose-symmetric operator space. The restricted Dicke question and the exact dual sum question have distinct quantifiers and their own source locations.",
+          "source_statement": "Section 6 on page 44 asks about equality in the rightmost inclusion of equation 32 for hierarchy levels at least two. The paragraph following equation 32 on page 12 states the expected strictness in dimensions at least five."
+        },
+        "dependencies": "The target uses Mathlib finite sums, permutations, matrix multiplication, Hermiticity and positive semidefiniteness. The separate proof submission cites the fixed Trureturing theorem on individual fully PPT extension matrices.",
+        "domains": "The computational basis is the type of functions from the finite register set to the finite local alphabet. The kept pair has the ordered tensor basis of two copies of the same local alphabet. Extensions and marginals have arbitrary trace.",
+        "evidence": {
+          "audit_sha256": "bc6ef1aad8ae58dccb97a3adcdc9e790923e7005ea08c603802300c853067600",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a74a15d236e86df6170341d08754e0bbe77b6fbad5200891223dc89c668bbe9a"
+        },
+        "nonvacuity": "Zero gives a certificate in both cones, and a tensor power of a one-coordinate rank-one projector yields a nonzero example at every allowed dimension and level. Feasibility is tested in both directions for each supplied marginal.",
+        "preparer": "site-publication-286d6e722541f6d2c8cfb95c4a0de7660f028904",
+        "reviewer": "site-review-8T6ZkqVPb274pS16h_VC6O-TfXKnGG9PL_mof-Qrr8A",
+        "source_sha256": "da44cb8ffa8873853050feddc40a479612eae2d7cff29208ee446426728faeea",
+        "target_digest": "b658dbb488c803759bd75f7a004169d63e6319266c4362b650317fb787a4102a"
+      },
       "source": {
         "authors": [
           "Jonas Britz",
@@ -35,7 +59,7 @@
         "revision": "286d6e722541f6d2c8cfb95c4a0de7660f028904",
         "sha256": "da44cb8ffa8873853050feddc40a479612eae2d7cff29208ee446426728faeea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b658dbb488c803759bd75f7a004169d63e6319266c4362b650317fb787a4102a"
     }
   }
