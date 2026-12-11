@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and level two are included. The paper settles equality at level one in the sentence following equation 32.",
+      "clause": "dimension-and-level",
+      "conclusion": "The cone comparison is made for every pair of parameters satisfying the two lower bounds.",
+      "definitions": "The level counts the leaves. The finite register set has one additional element for the root, selected as zero.",
+      "dependencies": "The register and alphabet types use finite ordinal types in the Mathlib environment.",
+      "hypotheses": "The local dimension is at least one and the hierarchy level is at least two.",
+      "nonvacuity": "Dimension one and level two yield a nonempty local alphabet and three tensor registers.",
+      "quantifiers": "Both dimension and level range over natural numbers under universal quantification.",
+      "scope_and_credit": "Britz and Laurent ask about equality above the first level on page 44. The dimension bound five describes their strictness expectation on page 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and singular Hermitian matrices have the prescribed support when the projector fixes them.",
+      "clause": "bose-domain",
+      "conclusion": "The guarded quantifier expresses restriction of the ordinary cone to the Bose-symmetric space.",
+      "definitions": "The pair projector is identity minus the antisymmetric projector formed from the flip. Its range is the space of symmetric two-tensors.",
+      "dependencies": "The matrix type and support test use two finite local indices, complex entries, the flip, and matrix multiplication.",
+      "hypotheses": "The matrix is Hermitian and is fixed by sandwiching it with the orthogonal pair projector.",
+      "nonvacuity": "The rank-one projector onto the tensor square of a coordinate vector satisfies Hermiticity and support.",
+      "quantifiers": "Every matrix on the ordered two-register basis is tested subject to the two stated domain conditions.",
+      "scope_and_credit": "The full space is defined on pages 7 and 8. Example 2.1 distinguishes the Dicke-diagonal space from the full Bose space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At level two there is one traced leaf, and the formula uses its ordinary unnormalized sum.",
+      "clause": "pair-partial-trace",
+      "conclusion": "Specializing to the root and the first leaf gives the source partial trace over leaves two through the last leaf.",
+      "definitions": "The same complement word is inserted in the row and column while the two retained sites hold the chosen pair indices.",
+      "dependencies": "The formula uses finite sums over the complement subtype and the standard tensor-product indexing of matrix entries.",
+      "hypotheses": "The marginal conditions in the target evaluate this trace only for distinct ordered sites.",
+      "nonvacuity": "A tensor power of a coordinate rank-one projector traces to the corresponding two-register projector.",
+      "quantifiers": "An extension has matrix indices for all registers. Each ordered marginal sums over every word on the complementary registers.",
+      "scope_and_credit": "This is the partial trace in equations 17, 19 and 27 and the marginal used again in equation 31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ordinary cone allows singular certificates and arbitrary trace. The empty cut is included through the first conjunct.",
+      "clause": "leaf-support-and-marginals",
+      "conclusion": "The support condition allows any root-leaf position to be moved to the designated first leaf, preserving the trace of its complement.",
+      "definitions": "The projector averages the permutations that fix the root. It projects onto the root tensor factor times the symmetric subspace of the leaves.",
+      "dependencies": "The construction uses the permutation stabilizer of the singleton root and covariance of partial trace under register relabeling.",
+      "hypotheses": "The certificate has positive semidefiniteness, leaf support, the prescribed root-leaf marginal and the required partial-transpose tests.",
+      "nonvacuity": "The zero certificate and tensor powers of a coordinate projector satisfy the support and marginal conditions.",
+      "quantifiers": "For each marginal the ordinary cone asks for the existence of one matrix, with the trace condition on each root-leaf pair.",
+      "scope_and_credit": "The ordinary certificate is defined by equations 25 through 28. The target uses their equivalent formulation with all root-leaf marginals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair order is accounted for by allowing permutations that exchange the two retained sites. Zero certificates are included.",
+      "clause": "full-support-and-marginals",
+      "conclusion": "Whole-register support moves the designated ordered pair to any other ordered pair and makes their marginals agree.",
+      "definitions": "The full permutation average projects onto the symmetric subspace of all registers.",
+      "dependencies": "The construction uses the full register permutation group and covariance of the ordinary partial trace under its action.",
+      "hypotheses": "The certificate has positive semidefiniteness, whole-extension Bose support, the prescribed marginal and the required partial-transpose tests.",
+      "nonvacuity": "The tensor power of a coordinate projector has full Bose support and the same nonzero marginal on every ordered pair.",
+      "quantifiers": "Membership asks for the existence of one matrix whose marginal equals the specified operator for every distinct ordered pair.",
+      "scope_and_credit": "Equations 30 and 31 define the full Bose certificate. The same support also forces the pair marginal to lie in the Bose-symmetric space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty cut tests the original certificate. The full cut is its ordinary transpose and follows from the same positivity condition.",
+      "clause": "partial-transpose-and-positivity",
+      "conclusion": "Leaf permutations and complementary cuts give the ordinary test range. Full permutations and complementary cuts give the range through half the total register count rounded down.",
+      "definitions": "The standard partial transpose exchanges the row and column indices exactly on the selected registers.",
+      "dependencies": "The target uses pointwise register selection and the positive-semidefinite matrix predicate over complex entries. Equation 18 gives the underlying index convention.",
+      "hypotheses": "Leaf or full Bose support supplies the permutation invariance for reducing the collection of cuts. Ordinary transpose preserves positive semidefiniteness.",
+      "nonvacuity": "All partial transposes preserve the positive semidefiniteness of a tensor power of a coordinate projector.",
+      "quantifiers": "The target tests every nonempty proper register subset for both cones and tests positivity of the unchanged matrix separately.",
+      "scope_and_credit": "The source prose and equations 18, 26 and 30 give the standard transpose. The component formula in equation 20 has a printed index inconsistency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary at level one is already settled in the source, and the target allows positive semidefinite certificates of arbitrary trace.",
+      "clause": "equality-of-cones",
+      "conclusion": "The biconditional gives both inclusions. Full Bose support already places its marginal in the Bose domain, so this pointwise equivalence expresses the displayed equality of cones.",
+      "definitions": "The left of the Lean biconditional is ordinary DPS membership on the Bose domain. The right is membership in the symmetry-adapted cone.",
+      "dependencies": "The source comparison is first stated in equation 32. The separately imported fixed theorem proves the stronger equivalence for each individual extension matrix.",
+      "hypotheses": "Both predicates use the fixed hierarchy level and dimension, actual partial traces, positive matrices, and positivity on all proper cuts.",
+      "nonvacuity": "The cones contain zero and product projectors. Quantifying over all supported Hermitian marginals leaves existence of an extension to the corresponding membership predicate.",
+      "quantifiers": "For every Bose-supported Hermitian marginal, the proposition compares two existential predicates with the same ambient matrix space.",
+      "scope_and_credit": "Britz and Laurent pose the general question on page 44. The proof direction is affirmative and consequently rules out the strictness they expected on page 12.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a74a15d236e86df6170341d08754e0bbe77b6fbad5200891223dc89c668bbe9a",
+  "repository": "lean4human/L4H-20261211-033315-4C8F-BritzLaurentBoseSymmetricExtensionConeEquality",
+  "reviewer_operation": "site-review-8T6ZkqVPb274pS16h_VC6O-TfXKnGG9PL_mof-Qrr8A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit anchors the parameters, Bose-supported Hermitian domain, ordinary partial trace, each certificate support and ordered-marginal condition, the PPT cuts and the two inclusions to the fixed manuscript and Lean target. The source cut ranges follow from register permutation and complementary transpose. Full certificate support also constrains the two-register marginal, so restriction on the ordinary side suffices to recover equality of the sets in equation 32. The strictness expectation, Dicke restriction and exact dual sum have their own source coordinates.",
+  "source_digest": "da44cb8ffa8873853050feddc40a479612eae2d7cff29208ee446426728faeea",
+  "target_id": "proposition"
+}
